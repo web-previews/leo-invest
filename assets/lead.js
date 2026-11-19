@@ -1,8 +1,8 @@
 /* Спільна логіка заявок для landing.html і quiz.html (index.html має свою, вбудовану) */
 window.LEO=(function(){
   var L={
-    endpoint:'',   // адреса прийому заявок (UNO Leads). Порожньо = тестовий режим, нічого не надсилається
-    key:'',        // ключ джерела заявок (публічний за природою; безпека на сервері: домени, ліміти, захист від ботів)
+    endpoint:'https://leads.uno-agency.com/webhook/site',   // прийом заявок (UNO Leads). Порожньо = тестовий режим, нічого не надсилається
+    key:'c70773977a8ea03177822ce44ef12b6d31f64ce8483d114c',        // ключ джерела заявок (публічний за природою; безпека на сервері: домени, ліміти, захист від ботів)
     pixel:'1451009406385452', // Meta Pixel Leo Invest (ID не секрет). Токен CAPI лишається ТІЛЬКИ на сервері, не тут
     done:'<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#2FB4B5"/><path d="m18 33 9.5 9.5L46 23" stroke="#151515" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Дякуємо, заявку отримано</h2><p>Ми звʼяжемося з вами і надішлемо пропозицію.</p>',
     check:'<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
