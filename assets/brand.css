@@ -131,7 +131,7 @@ h1,h2,h3{margin:0;font:600 clamp(24px,3.6vw,40px)/1.12 var(--f);text-transform:u
 
 /* ---- темні секції ---- */
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
-.how img{width:100%;height:auto;border-radius:16px;display:block;aspect-ratio:4/5;object-fit:cover}
+.how img{width:100%;height:auto;border-radius:16px;display:block;aspect-ratio:4/3;object-fit:cover;object-position:55% 50%}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
 .steps li{counter-increment:s;display:flex;gap:16px;padding:18px;border-radius:14px;background:var(--ink2);border:1px solid var(--line-d)}
 .steps li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal);color:var(--ink);display:grid;place-items:center;font:600 16px var(--f)}
