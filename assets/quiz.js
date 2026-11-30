@@ -3,6 +3,7 @@
    Варіант сторінки береться з data-variant на тезі script. */
 (function(){
   var variant=(document.currentScript&&document.currentScript.dataset.variant)||'quiz';
+  var privacy=(document.currentScript&&document.currentScript.dataset.privacy)||'privacy.html';
   var steps=[
     {id:'experience', type:'single', title:'Чи є у вас досвід інвестування?', opts:['Так','Ні'], cols:2},
     {id:'amount', type:'single', title:'Яку суму участі в проєкті ви розглядаєте?', opts:['Від $20 000','Від $50 000','Від $100 000','Ще вирішую']},
@@ -28,7 +29,7 @@
     }
     html+='<p class="err" id="err" role="alert"></p>';
     html+='<div class="q-nav"><button type="button" class="back" id="back" aria-label="Назад"'+(cur===0?' hidden':'')+'>←</button>'+(s.type==='form'?'<button type="button" class="btn" id="next">Отримати пропозицію</button>':'')+'</div>';
-    if(s.type==='form') html+='<p class="fine">Натискаючи кнопку, ви погоджуєтесь з <a href="privacy.html" target="_blank" rel="noopener">політикою конфіденційності</a>.</p>';
+    if(s.type==='form') html+='<p class="fine">Натискаючи кнопку, ви погоджуєтесь з <a href="'+esc(privacy)+'" target="_blank" rel="noopener">політикою конфіденційності</a>.</p>';
     body.innerHTML=html; LEO.glue(body);
     bind(s);
   }
