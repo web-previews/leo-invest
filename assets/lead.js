@@ -7,8 +7,8 @@ window.LEO=(function(){
     done:'<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#2FB4B5"/><path d="m18 33 9.5 9.5L46 23" stroke="#151515" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Дякуємо, заявку отримано</h2><p>Ми звʼяжемося з вами і надішлемо пропозицію.</p>',
     check:'<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
   };
-  /* Meta Pixel: не вантажимо на локалхості й на тимчасовому показі (github.io), щоб тести не сміттили піксель клієнта; ?px=1 примусово вмикає */
-  var previewHost=/^(localhost|127\.0\.0\.1|.*\.github\.io)$/.test(location.hostname);
+  /* Meta Pixel: не вантажимо лише на локалхості (щоб розробка не сміттила піксель клієнта); ?px=1 примусово вмикає й там */
+  var previewHost=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   if(L.pixel && (!previewHost || /[?&]px=1\b/.test(location.search))){
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init',L.pixel); fbq('track','PageView');
